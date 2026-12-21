@@ -3,6 +3,8 @@
 [![Server and CLI tests](https://github.com/xaronnn/openai-ip-blocklist/actions/workflows/test.yml/badge.svg)](https://github.com/xaronnn/openai-ip-blocklist/actions/workflows/test.yml)
 [![Network refresh](https://github.com/xaronnn/openai-ip-blocklist/actions/workflows/refresh.yml/badge.svg)](https://github.com/xaronnn/openai-ip-blocklist/actions/workflows/refresh.yml)
 
+> **Also blocking ClaudeBot and Claude-SearchBot?** See [Anthropic IP Blocklist](https://github.com/xaronnn/anthropic-ip-blocklist) for the same Cloudflare and web server setup.
+
 Control how ChatGPT crawlers, search bots and user-requested fetches reach your website. Run the **Cloudflare WAF setup wizard**, install a web server snippet or download the IPv4 and IPv6 CIDR lists.
 
 [Cloudflare setup](#cloudflare-waf) · [Web servers](#web-servers) · [Choose a policy](#choose-a-policy) · [nftables](#linux-nftables) · [Troubleshooting](#troubleshooting)
