@@ -1,0 +1,4 @@
+GPTBot
+OAI-SearchBot
+OAI-AdsBot
+ChatGPT-User

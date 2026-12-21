@@ -1,0 +1,2 @@
+@openaiUA header_regexp User-Agent (?i)(GPTBot|OAI-SearchBot|OAI-AdsBot|ChatGPT-User)
+respond @openaiUA 403

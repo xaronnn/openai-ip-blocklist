@@ -1,0 +1,1 @@
+(lower(http.user_agent) contains "gptbot" or lower(http.user_agent) contains "oai-searchbot" or lower(http.user_agent) contains "oai-adsbot" or lower(http.user_agent) contains "chatgpt-user")
