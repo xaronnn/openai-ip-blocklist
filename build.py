@@ -56,6 +56,7 @@ def exports(name, nets):
         else:
             groups[-1] += " " + net
     expression = "\n".join(f"(ip.src in {{{group}}})" for group in groups)
+    acl_groups = [" ".join(nets[i:i + 48]) for i in range(0, len(nets), 48)]
     table = f"openai_{name}"
     nft = [f"add table inet {table}", f"delete table inet {table}",
            f"table inet {table} {{", "  chain input {",
@@ -70,7 +71,7 @@ def exports(name, nets):
         "apache.conf": "<RequireAll>\n    Require all granted\n"
                        f"    Require not ip {addresses}\n</RequireAll>",
         "Caddyfile": f"@openai remote_ip {addresses}\nrespond @openai 403",
-        "haproxy.cfg": "".join(f"acl openai_src src {g}\n" for g in groups) + "http-request deny if openai_src",
+        "haproxy.cfg": "".join(f"acl openai_src src {g}\n" for g in acl_groups) + "http-request deny if openai_src",
         "cloudflare.txt": expression,
         "openai.nft": "\n".join(nft + ["  }", "}"]),
     }

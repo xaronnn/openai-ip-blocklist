@@ -19,4 +19,6 @@ class Coverage(unittest.TestCase):
                 self.assertEqual(networks, expected)
                 for name in ["nginx.conf", "apache.conf", "Caddyfile", "haproxy.cfg"]:
                     text = (directory / name).read_text()
+                    if name == "haproxy.cfg":
+                        self.assertTrue(all(len(line.split()) < 64 for line in text.splitlines()))
                     self.assertEqual(re.findall(r"[0-9a-f:.]+/\d+", text), expected)
